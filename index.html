@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malolos City CDRRMO - Building a Disaster-Resilient City</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --secondary-blue: #3b82f6;
+            --danger-red: #dc2626;
+            --light-gray: #f8fafc;
+            --dark-gray: #334155;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            padding-top: 70px; /* Offset for fixed navbar */
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: var(--primary-blue);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: var(--white) !important;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fbbf24 !important;
+        }
+
+        .emergency-hotline {
+            background: var(--danger-red);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .emergency-hotline:hover {
+            background: #b91c1c;
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(30, 64, 175, 0.8)), 
+                        url('https://images.unsplash.com/photo-1599739291060-4578e77dac5d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 0;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Pillar Cards */
+        .pillar-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--secondary-blue);
+        }
+
+        .pillar-card:hover { transform: translateY(-8px); }
+        .pillar-card.prevention { border-top-color: #059669; }
+        .pillar-card.preparedness { border-top-color: #0891b2; }
+        .pillar-card.response { border-top-color: var(--danger-red); }
+        .pillar-card.recovery { border-top-color: #7c3aed; }
+
+        .pillar-icon { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary-blue); }
+
+        /* Dashboard */
+        .warning-dashboard { background: var(--primary-blue); color: var(--white); padding: 4rem 0; }
+        .dashboard-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .dashboard-number { font-size: 2.5rem; font-weight: 800; color: #fbbf24; }
+
+        .footer { background: var(--dark-gray); color: var(--white); padding: 3rem 0 1rem; }
+        .footer a { color: #cbd5e1; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt me-2"></i> MALOLOS CDRRMO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pillars">Pillars</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#warning">Alerts</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="emergency-hotline" href="tel:1234567">
+                            <i class="fas fa-phone-alt me-1"></i> 1234-567
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Building a Disaster-Resilient Malolos City</h1>
+            <p class="lead">Beyond Compliance, Towards Excellence</p>
+            <div class="mt-4">
+                <a href="#about" class="btn btn-light btn-lg me-2">Learn More</a>
+                <a href="#warning" class="btn btn-outline-light btn-lg">Current Alerts</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">CDRRMO Command Center</h2>
+                    <p>The Malolos City OpCen operates 24/7 as a state-of-the-art facility established under <strong>Republic Act 10121</strong>.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i> 24/7 Operational Readiness</li>
+                        <li><i class="fas fa-check text-success me-2"></i> Multi-Hazard Monitoring</li>
+                        <li><i class="fas fa-check text-success me-2"></i> Professional Response Teams</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-4 bg-white border-start border-4 border-danger shadow-sm">
+                        <p class="fst-italic">"We don't just aim to comply with regulations—we strive to set the benchmark for disaster resilience in the Philippines."</p>
+                        <footer class="text-end"><strong>— Mayor Christian Natividad</strong></footer>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pillars" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">The Four Pillars of DRRM</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="pillar-card prevention">
+                        <i class="fas fa-shield-alt pillar-icon"></i>
+                        <h5>Prevention</h5>
+                        <p class="small">Hazard identification and risk mapping.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="pillar-card preparedness">
+                        <i class="fas fa-users pillar-icon"></i>
+                        <h5>Preparedness</h5>
+                        <p class="small">Community training and regular drills.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="pillar-card response">
+                        <i class="fas fa-ambulance pillar-icon"></i>
+                        <h5>Response</h5>
+                        <p class="small">Water rescue and EMS services.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="pillar-card recovery">
+                        <i class="fas fa-hands-helping pillar-icon"></i>
+                        <h5>Recovery</h5>
+                        <p class="small">Building back better and resiliently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="warning" class="warning-dashboard">
+        <div class="container text-center">
+            <h2 class="mb-5">Early Warning System</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="dashboard-card">
+                        <div class="dashboard-number" data-target="80">0</div>
+                        <p>CCTV Monitoring</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dashboard-card">
+                        <div class="dashboard-number" data-target="12">0</div>
+                        <p>Weather Stations</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dashboard-card">
+                        <div class="dashboard-number" data-target="25">0</div>
+                        <p>Rain Gauges</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5">
+                <h4 class="text-warning">STATUS: ALL SYSTEMS OPERATIONAL</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Malolos City CDRRMO. All rights reserved.</p>
+            <div class="mt-3">
+                <a href="#" class="mx-2"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-twitter fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Number counting animation for GAS environment
+        const animate = () => {
+            const counters = document.querySelectorAll('.dashboard-number');
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / 20; 
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 50);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Intersection Observer to trigger animation
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) animate();
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('#warning'));
+    </script>
+</body>
+</html>
